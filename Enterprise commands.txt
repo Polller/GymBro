@@ -1,0 +1,24 @@
+cd gymbro
+npm install -g http-server
+cd public
+http-server -p 5500
+
+
+cd gymbro
+cd auth-service
+npm install express mysql2 cors express-session passport passport-google-oauth20
+node index.js
+
+
+cd gymbro
+cd membership-service
+npm install express mysql2 cors
+node index.js
+
+
+cd gymbro
+cd recommendation-service
+npm install express mysql2 cors @gradio/client
+node index.js
+
+

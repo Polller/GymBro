@@ -1,0 +1,106 @@
+:root {
+      --primary: #4a6bff;
+      --primary-dark: #3a56cc;
+      --secondary: #f8f9fa;
+      --text: #2d3748;
+      --white: #ffffff;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+      background-color: #f5f7fa;
+    }
+    
+    .sidebar {
+      width: 250px;
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    
+    .sidebar h2 {
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .sidebar li {
+      margin-bottom: 15px;
+    }
+    
+    .sidebar a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      display: block;
+      padding: 10px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+    
+    .sidebar a:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .main-content {
+      flex: 1;
+      padding: 30px;
+    }
+    
+    .card {
+      background-color: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+    }
+    
+    h2 {
+      color: var(--primary);
+      margin-top: 0;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    
+    button {
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 5px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    button:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    #rec_result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f8f9fa;
+      border-radius: 5px;
+      border-left: 4px solid var(--primary);
+    }

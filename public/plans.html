@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GymBro - Plans</title>
+    <link rel="stylesheet" href="css/plans.css">
+
+  <script>
+    async function fetchPlans() {
+      const response = await fetch("http://localhost:5002/plans");
+      const data = await response.json();
+      document.getElementById("plans").innerHTML = "<h3>Available Plans:</h3>" + data.map(plan =>
+        `<p><strong>${plan.name}</strong>: ${plan.validity} days - ₱${plan.amount} - Available: ${plan.available}</p>`
+      ).join("");
+    }
+    window.onload = fetchPlans;
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>GymBro</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="plans.html">Plans</a></li>
+      <li><a href="recommendation.html">Recommendations</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="card" id="plans"></div>
+  </div>
+</body>
+</html>

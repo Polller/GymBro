@@ -1,0 +1,66 @@
+<html>
+<head>
+  <title>GymBro - Dashboard</title>
+   <link rel="stylesheet" href="css/dashboard.css">
+  <script>
+    async function fetchDashboard() {
+      const res = await fetch("http://localhost:5002/members");
+      const data = await res.json();
+      const memberTable = data.map(member =>
+        `<tr>
+          <td>${member.name}</td>
+          <td>${member.email}</td>
+          <td>${member.phone}</td>
+          <td>${member.plan}</td>
+          <td>₱${member.price}</td>
+          <td>${member.join_date}</td>
+        </tr>`).join("");
+
+      document.getElementById("dashboard").innerHTML = `
+        <h3>Registered Members</h3>
+        <table>
+          <tr><th>Name</th><th>Email</th><th>Phone</th><th>Plan</th><th>Price</th><th>Join Date</th></tr>
+          ${memberTable}
+        </table>
+      `;
+
+      const recRes = await fetch("http://localhost:5003/recommendations");
+      const recData = await recRes.json();
+
+      const recTable = recData.map(rec =>
+        `<tr>
+          <td>${rec.name}</td>
+          <td>${rec.goal}</td>
+          <td>${rec.recommendation}</td>
+          <td>${rec.created_at}</td>
+        </tr>`).join("");
+
+      document.getElementById("recommendations").innerHTML = `
+        <h3>Fitness Goal Recommendations</h3>
+        <table>
+          <tr><th>Name</th><th>Goal</th><th>Recommendation</th><th>Date</th></tr>
+          ${recTable}
+        </table>
+      `;
+    }
+
+    window.onload = fetchDashboard;
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>GymBro</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="plans.html">Plans</a></li>
+      <li><a href="recommendation.html">Recommendations</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="card" id="dashboard"></div>
+    <div class="card" id="recommendations"></div>
+  </div>
+</body>
+</html>

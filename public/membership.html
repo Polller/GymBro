@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GymBro - Membership</title>
+  <link rel="stylesheet" href="css/membership.css">
+  <script>
+    let plans = [];
+
+    async function fetchPlans() {
+      try {
+        const response = await fetch("http://localhost:5002/plans");
+        const data = await response.json();
+        plans = data.filter(plan => plan.available > 0);
+
+        const planSelect = document.getElementById("plan");
+        planSelect.innerHTML = '<option value="">Select a plan</option>';
+        plans.forEach(plan => {
+          const option = document.createElement("option");
+          option.value = plan.name;
+          option.text = plan.name;
+          planSelect.appendChild(option);
+        });
+      } catch (error) {
+        console.error("Failed to fetch plans", error);
+      }
+    }
+
+    function updatePrice() {
+      const selected = document.getElementById("plan").value;
+      const plan = plans.find(p => p.name === selected);
+      document.getElementById("price").value = plan ? plan.amount : '';
+    }
+
+    async function registerMember() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const plan = document.getElementById("plan").value;
+      const price = document.getElementById("price").value.trim();
+
+      if (!name || !email || !phone || !plan || !price) {
+        alert("❌ Please fill in all fields before registering.");
+        return;
+      }
+
+      try {
+        const response = await fetch("http://localhost:5002/members", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            price,
+            phone,
+            join_date: new Date().toISOString().slice(0, 10),
+            plan
+          })
+        });
+
+        const result = await response.json();
+        if (result.success || response.ok) {
+          alert("✅ Membership registered!");
+          document.getElementById("name").value = '';
+          document.getElementById("email").value = '';
+          document.getElementById("phone").value = '';
+          document.getElementById("plan").value = '';
+          document.getElementById("price").value = '';
+          fetchPlans();
+        } else {
+          alert("❌ Failed to register member.");
+        }
+      } catch (error) {
+        console.error("Registration error:", error);
+        alert("❌ Server error. Try again.");
+      }
+    }
+
+    async function createPlan() {
+      const name = document.getElementById("plan_name").value.trim();
+      const validity = document.getElementById("plan_validity").value.trim();
+      const amount = document.getElementById("plan_amount").value.trim();
+      const available = document.getElementById("plan_available").value.trim();
+
+      if (!name || !validity || !amount || !available) {
+        alert("❌ Please fill in all fields to create a plan.");
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:5002/plans", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            validity: parseInt(validity),
+            amount: parseFloat(amount),
+            available: parseInt(available)
+          })
+        });
+
+        if (res.ok) {
+          alert("✅ Plan added!");
+          document.getElementById("plan_name").value = '';
+          document.getElementById("plan_validity").value = '';
+          document.getElementById("plan_amount").value = '';
+          document.getElementById("plan_available").value = '';
+          fetchPlans();
+        } else {
+          alert("❌ Failed to add plan.");
+        }
+      } catch (error) {
+        console.error("Plan creation error:", error);
+        alert("❌ Error creating plan.");
+      }
+    }
+
+    window.onload = fetchPlans;
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>GymBro</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="plans.html">Plans</a></li>
+      <li><a href="recommendation.html">Recommendations</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="card">
+      <h2>Membership Registration</h2>
+      <input id="name" placeholder="Name" />
+      <input id="email" placeholder="Email" />
+      <input id="phone" placeholder="Phone" />
+      <select id="plan" onchange="updatePrice()"></select>
+      <input id="price" placeholder="Price" readonly />
+      <button onclick="registerMember()">Register</button>
+    </div>
+
+    <div class="card">
+      <h2>Manage Plans</h2>
+      <input id="plan_name" placeholder="Plan Name" />
+      <input id="plan_validity" placeholder="Validity (days)" type="number" />
+      <input id="plan_amount" placeholder="Amount (₱)" type="number" />
+      <input id="plan_available" placeholder="Available" type="number" />
+      <button onclick="createPlan()">Add Plan</button>
+    </div>
+  </div>
+</body>
+</html>

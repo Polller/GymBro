@@ -1,0 +1,22 @@
+<html>
+<head>
+  <title>GymBro Login</title>
+  <link rel="stylesheet" href="css/login.css">
+  <script>
+    function loginWithGoogle() {
+      window.location.href = "http://localhost:5001/auth/google";
+    }
+  </script>
+</head>
+<body>
+  <div class="login-container">
+    <img src="logo.png" alt="GymBro Logo" class="logo">
+    <h1>Welcome to GymBro</h1>
+    <p class="tagline">Achieve your fitness goals with us</p>
+    <button onclick="loginWithGoogle()" class="login-btn">
+      <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google Icon" class="google-icon">
+      Login with Google
+    </button>
+  </div>
+</body>
+</html>

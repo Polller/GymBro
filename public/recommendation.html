@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GymBro - Fitness Recommendation</title>
+    <link rel="stylesheet" href="css/recommendation.css">
+
+  <script>
+    async function getRecommendation() {
+      const name = document.getElementById("rec_name").value;
+      const goal = document.getElementById("goal").value;
+
+      if (!name || !goal) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      try {
+        const response = await fetch("http://localhost:5003/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, goal })
+        });
+
+        const result = await response.json();
+        console.log("Full Gradio result:", result);
+
+        if (result.recommendation) {
+          document.getElementById("rec_result").innerText = "🏋️ Coach says: " + result.recommendation;
+        } else {
+          document.getElementById("rec_result").innerText = "⚠️ No recommendation found for selected goal.";
+        }
+
+      } catch (error) {
+        console.error("Recommendation Error:", error);
+        alert("Could not get recommendation. Please check server.");
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>GymBro</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="plans.html">Plans</a></li>
+      <li><a href="recommendation.html">Recommendations</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="card">
+      <h2>Fitness Goal Recommendation</h2>
+      <input id="rec_name" placeholder="Your Name" />
+      <select id="goal">
+        <option value="">Select your goal</option>
+        <option value="Weight Loss">Weight Loss</option>
+        <option value="Muscle Gain">Muscle Gain</option>
+        <option value="Endurance">Endurance</option>
+      </select>
+      <button onclick="getRecommendation()">Get Recommendation</button>
+      <p id="rec_result"></p>
+    </div>
+  </div>
+</body>
+</html>
